@@ -12,8 +12,8 @@ use Illuminate\Notifications\Notifiable;
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
-    protected $fillable = ['name', 'email', 'password'];
-    
+    protected $fillable = ['name', 'email', 'password', 'foto'];
+
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
@@ -30,12 +30,12 @@ class User extends Authenticatable
         ];
     }
 
-        public function posts()
+    public function posts()
     {
         return $this->hasMany(Post::class, 'pengguna_id');
     }
 
-            public function comments()
+    public function comments()
     {
         return $this->hasMany(Comment::class, 'pengguna_id');
     }
