@@ -770,6 +770,21 @@ main .container .right {
     margin: 0.5rem 0;
 }
 
+/* Tombol hapus postingan */
+.feed .head form {
+    margin-left: auto;
+}
+
+.feed .head form button {
+    background: transparent;
+    border: none;
+    color: #e74c3c;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 5px 10px;
+}
+
 /* ================= 
 MEDIA QUERIES FOR SMALL LAPTOP AND BIG TABLETS 
 ==================== */

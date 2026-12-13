@@ -34,4 +34,18 @@ class PostController extends Controller
 
         return redirect()->route('dashboard')->with('success', 'Postingan berhasil dibuat!');
     }
+
+    public function destroy($id)
+    {
+        $post = Post::findOrFail($id);
+
+        if ($post->pengguna_id == auth()->id()) {
+            $post->delete();
+
+            return redirect()->route('dashboard')
+                ->with('success', 'Postingan berhasil dihapus!');
+        }
+
+        abort(403, 'Kamu tidak memiliki izin menghapus postingan ini.');
+    }
 }

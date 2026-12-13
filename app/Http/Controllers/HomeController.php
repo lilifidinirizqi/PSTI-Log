@@ -10,7 +10,9 @@ class HomeController extends Controller
 {
     public function index()
     {
-        $posts = Post::where('status', 'published')->get();
+        $posts = Post::with(['pengguna', 'kategori', 'comments.pengguna'])
+            ->where('status', 'published')
+            ->get();
         $categories = Category::all();
 
         return view('user.home', compact('posts', 'categories'));
