@@ -12,7 +12,7 @@
                     <a class="profile">
                         <div class="profile-photo">
                             <img
-                                src="{{ Auth::user()->foto ? asset('storage/' . Auth::user()->foto) : asset('user-assets/images/profile.jpg') }}">
+                                src="{{ Auth::user()->foto ? asset('storage/' . Auth::user()->foto) : asset('images/default-profile.jpg') }}">
                         </div>
 
                         <div class="handle">
@@ -25,7 +25,7 @@
                 @else
                     <a class="profile" href="{{ route('login') }}">
                         <div class="profile-photo">
-                            <img src="{{ asset('user-assets/images/profile.jpg') }}">
+                            <img src="{{ asset('images/default-profile.jpg') }}">
                         </div>
                         <div class="handle">
                             <h4>Selamat Datang!</h4>
@@ -34,40 +34,38 @@
                     </a>
                 @endif
 
-                <div class="sidebar">
-                    @if (Auth::check())
-                        <form action="{{ route('logout') }}" method="POST">
-                            @csrf
-                            <button type="submit" class="menu-item">
-                                <span><i class="uil uil-sign-out-alt"></i></span>
-                                <h3>Logout</h3>
-                            </button>
-                        </form>
-                    @endif
+                @if (Auth::check())
+                    <div class="profile-menu">
+                        <div class="menu-item" id="profile-menu-button">
+                            <span><i class="uil uil-user"></i></span>
+                            <h3>Profil Pengguna</h3>
+                            <span class="profile-arrow">
+                                <i class="uil uil-angle-down"></i>
+                            </span>
+                        </div>
 
-                    <a class="menu-item active">
-                        <span><i class="uil uil-home"></i></span>
-                        <h3>Beranda</h3>
-                    </a>
-                    <a class="menu-item">
-                        <span><i class="uil uil-compass"></i></span>
-                        <h3>Jelajahi</h3>
-                    </a>
-                    <a class="menu-item">
-                        <span><i class="uil uil-bookmark"></i></span>
-                        <h3>Postingan Saya</h3>
-                    </a>
-                    <a class="menu-item">
-                        <span><i class="uil uil-setting"></i></span>
-                        <h3>Profil</h3>
-                    </a>
+                        <div class="profile-submenu" id="profile-submenu">
+                            <a href="{{ route('profile.edit') }}" class="submenu-item">
+                                <i class="uil uil-setting"></i>
+                                <span>Pengaturan Profil</span>
+                            </a>
 
-                    @if (Auth::check())
-                        <label class="btn btn-primary" for="create-post">
-                            Buat Postingan
-                        </label>
-                    @endif
-                </div>
+                            <form action="{{ route('logout') }}" method="POST">
+                                @csrf
+                                <button type="submit" class="submenu-item">
+                                    <i class="uil uil-sign-out-alt"></i>
+                                    <span>Logout</span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <label class="btn btn-primary" for="create-post">
+                        Buat Postingan
+                    </label>
+                @endif
+
+
             </div>
 
             <div class="middle">
@@ -77,6 +75,86 @@
                         {{ session('success') }}
                     </div>
                 @endif
+
+                <div class="feeds">
+                    <h3>Berita Utama</h3>
+
+                    @foreach ($beritaUtama as $berita)
+                        <div class="feed">
+
+                            <div class="head">
+                                <div class="user">
+                                    <div class="profile-photo">
+                                        <img
+                                            src="{{ $berita->pengguna->foto ? asset('storage/' . $berita->pengguna->foto) : asset('images/default-profile.jpg') }}">
+                                    </div>
+
+                                    <div class="info">
+                                        <h3>{{ $berita->pengguna->name }}</h3>
+                                        <small>Berita Utama</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="caption">
+                                <h3>{{ $berita->judul }}</h3>
+                                <p style="white-space: pre-line;">{{ $berita->isi }}</p>
+
+                                <small class="text-muted">
+                                    Kategori: {{ $berita->kategori->nama }}
+                                </small>
+                            </div>
+
+                            @if ($berita->gambar)
+                                <div class="photo">
+                                    <img src="{{ asset('storage/' . $berita->gambar) }}">
+                                </div>
+                            @endif
+
+                            <div class="comment-list">
+                                @foreach ($berita->comments as $comment)
+                                    <div class="comment-item">
+                                        <p>
+                                            <b>{{ $comment->pengguna->name }}</b>
+                                            {{ $comment->isi }}
+                                        </p>
+
+                                        @if (Auth::check() && ($comment->pengguna_id == Auth::id() || Auth::user()->role == 'admin'))
+                                            <form action="{{ route('comments.destroy', $comment->id) }}" method="POST">
+                                                @csrf
+                                                @method('DELETE')
+
+                                                <button type="submit"
+                                                    onclick="return confirm('Yakin ingin menghapus komentar ini?')">
+                                                    Hapus
+                                                </button>
+                                            </form>
+                                        @endif
+                                    </div>
+                                @endforeach
+                            </div>
+
+                            @if (Auth::check())
+                                <form action="{{ route('comments.store') }}" method="POST">
+                                    @csrf
+
+                                    <input type="hidden" name="post_id" value="{{ $berita->id }}">
+
+                                    <input type="text" name="isi" placeholder="Tulis komentar..." required>
+
+                                    <button type="submit">Kirim</button>
+                                </form>
+                            @else
+                                <a href="{{ route('login') }}">Login untuk berkomentar</a>
+                            @endif
+
+                            <div class="comments text-muted">
+                                Dipublikasikan {{ $berita->created_at->diffForHumans() }}
+                            </div>
+
+                        </div>
+                    @endforeach
+                </div>
 
                 @if (Auth::check())
 
@@ -89,8 +167,7 @@
                                 src="{{ Auth::user()->foto ? asset('storage/' . Auth::user()->foto) : asset('user-assets/images/profile.jpg') }}">
                         </div>
 
-                        <input type="text" name="isi" placeholder="Apa yang sedang terjadi di kampus?"
-                            id="create-post">
+                        <textarea name="isi" placeholder="Apa yang sedang terjadi di kampus?" id="create-post" rows="3"></textarea>
 
                         <select name="kategori_id" class="kategori-select" required>
                             <option value="">Pilih Kategori</option>
@@ -159,9 +236,8 @@
                             <div class="caption">
                                 <p>
                                     <b>{{ $post->pengguna->name }}</b>
-                                    {{ $post->isi }}
+                                    <span style="white-space: pre-line;">{{ $post->isi }}</span>
                                 </p>
-
                                 <small class="text-muted">
                                     Kategori: {{ $post->kategori->nama }}
                                 </small>

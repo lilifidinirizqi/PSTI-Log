@@ -13,17 +13,19 @@ class AdminController extends Controller
     {
         $totalBerita = Post::count();
 
-        $beritaPending = Post::where('status', 'pending')->count();
+        $beritaDraft = Post::where('status', 'draft')->count();
+
+        $beritaTerbit = Post::where('status', 'published')->count();
 
         $totalPengguna = User::count();
 
         return view('admin.dashboard', compact(
             'totalBerita',
-            'beritaPending',
+            'beritaDraft',
+            'beritaTerbit',
             'totalPengguna'
         ));
     }
-
     public function berita(Request $request)
     {
         $query = Post::with(['pengguna', 'kategori']);
@@ -51,6 +53,7 @@ class AdminController extends Controller
             'kategori_id' => 'required|exists:categories,id',
             'isi' => 'required',
             'gambar' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'status' => 'required|in:draft,published',
         ]);
 
         $gambar = null;
@@ -66,12 +69,30 @@ class AdminController extends Controller
             'isi' => $request->isi,
             'gambar' => $gambar,
             'format' => 'long_article',
+            'status' => $request->status,
+            'waktu_publikasi' => $request->status === 'published' ? now() : null,
+        ]);
+
+        return redirect()->route('admin.berita.index')
+            ->with('success', 'Berita berhasil ditambahkan!');
+    }
+
+    public function publish($id)
+    {
+        $berita = Post::where('format', 'long_article')->findOrFail($id);
+
+        if ($berita->status !== 'draft') {
+            return redirect()->route('admin.berita.index')
+                ->with('error', 'Berita ini bukan berstatus Draft.');
+        }
+
+        $berita->update([
             'status' => 'published',
             'waktu_publikasi' => now(),
         ]);
 
         return redirect()->route('admin.berita.index')
-            ->with('success', 'Berita berhasil ditambahkan!');
+            ->with('success', 'Berita berhasil diterbitkan!');
     }
 
     public function edit($id)

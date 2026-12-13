@@ -17,7 +17,7 @@
         <div class="card-header d-flex justify-content-between align-items-center">
             <h3 class="card-title">Daftar Berita PSTI.Log</h3>
 
-            <a href="{{ route('admin.berita.create') }}" class="btn btn-primary">
+            <a href="{{ route('admin.berita.create') }}" class="btn btn-primary ms-auto">
                 <i class="bi bi-plus-circle"></i> Tambah Berita
             </a>
         </div>
@@ -64,7 +64,21 @@
                                     <i class="bi bi-pencil-square"></i> Edit
                                 </a>
 
-                                <form action="{{ route('admin.berita.destroy', $item->id) }}" method="POST" class="d-inline">
+                                @if ($item->status === 'draft' && $item->format === 'long_article')
+                                    <form action="{{ route('admin.berita.publish', $item->id) }}" method="POST"
+                                        class="d-inline">
+                                        @csrf
+                                        @method('PATCH')
+
+                                        <button type="submit" class="btn btn-success btn-sm"
+                                            onclick="return confirm('Yakin ingin menerbitkan berita ini?')">
+                                            <i class="bi bi-send"></i> Terbitkan
+                                        </button>
+                                    </form>
+                                @endif
+
+                                <form action="{{ route('admin.berita.destroy', $item->id) }}" method="POST"
+                                    class="d-inline">
 
                                     @csrf
                                     @method('DELETE')

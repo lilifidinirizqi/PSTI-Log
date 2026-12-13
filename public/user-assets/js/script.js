@@ -4,9 +4,8 @@ const menuItems = document.querySelectorAll('.menu-item');
 // Messages 
 const messageNotification = document.querySelector('#messages-notifications');
 const messages = document.querySelector('.messages');
-const message = messages.querySelectorAll('.message');
+const message = messages ? messages.querySelectorAll('.message') : [];
 const messageSearch = document.querySelector('#message-search');
-
 //Theme
 const theme = document.querySelector('#theme');
 const themeModal = document.querySelector('.customize-theme');
@@ -59,7 +58,9 @@ const searchMessage = () => {
 }
 
 //Search for messages
-messageSearch.addEventListener('keyup', searchMessage);
+if (messageSearch) {
+    messageSearch.addEventListener('keyup', searchMessage);
+}
 
 //Highlight messages card when messages menu item is clicked
 messageNotification.addEventListener('click', () => {

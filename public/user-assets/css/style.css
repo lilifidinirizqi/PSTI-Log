@@ -1,32 +1,37 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
 
 
+
 :root {
-    --primary-color-hue: 252;
-    --dark-color-lightness: 17%;
-    --light-color-lightness: 95%;
-    --white-color-lightness: 100%;
+    /* IDENTITAS WARNA PSTI.LOG */
+    --color-white: #FFFFFF;
+    --color-light: #F8FAFC;
+    --color-surface: #F4F6F9;
 
-    --color-white: hsl(252, 30%, var(--white-color-lightness));
-    --color-light: hsl(252, 30%, var(--light-color-lightness));
-    --color-grey: hsl(252, 15%, 65%);
-    --color-primary: hsl(var(--primary-color-hue), 75%, 60%);
-    --color-secondary: hsl(252, 100%, 90%);
-    --color-success: hsl(120, 95%, 65%);
-    --color-danger: hsl(0, 95%, 65%);
-    --color-dark: hsl(252, 30%, var(--dark-color-lightness));
-    --color-black: hsl(252, 30%, 10%);
+    --color-primary: #0A1E3C;
+    --color-secondary: #7A1C2C;
+    --color-accent: #00E5FF;
 
+    --color-grey: #64748B;
+    --color-success: #16A34A;
+    --color-warning: #D97706;
+    --color-danger: #991B1B;
+
+    --color-dark: #0F172A;
+    --color-black: #0A1E3C;
+
+    /* UKURAN DAN BENTUK KOMPONEN */
     --border-radius: 2rem;
     --card-border-radius: 1rem;
     --btn-padding: 0.6rem 2rem;
     --search-padding: 0.6rem 1rem;
     --card-padding: 1rem;
 
+    /* POSISI KOMPONEN */
     --sticky-top-left: 5.4rem;
     --sticky-top-right: -18rem;
-
 }
+
 
 *,
 *::before,
@@ -45,6 +50,12 @@ body {
     color: var(--color-dark);
     background: var(--color-light);
     overflow-x: hidden;
+}
+
+.navbar-brand img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
 }
 
 /* =============== General Style ============== */
@@ -94,47 +105,62 @@ img {
 }
 
 /* =============== Navbar ============== */
+/* =============== Navbar ============== */
 nav {
     width: 100%;
     background: var(--color-white);
     padding: 0.7rem 0;
     position: fixed;
     top: 0;
-    z-index: 10;
+    left: 0;
+    z-index: 1000;
 }
 
-nav .container {
+.navbar-container {
+    width: 80%;
+    margin: 0 auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
-
 }
 
-.search-bar {
-    background: var(--color-light);
-    border-radius: var(--border-radius);
-    padding: var(--search-padding);
-}
-
-.search-bar input[type="search"] {
-    background: transparent;
-    width: 30vw;
-    margin-left: 1rem;
-    font-size: 0.9rem;
-    color: var(--color-dark);
-}
-
-nav .search-bar input[type="search"]::placeholder {
-    color: var(--color-grey);
-}
-
-nav .create {
+.navbar-brand {
     display: flex;
     align-items: center;
-    gap: 2rem;
+    gap: 0.7rem;
+    color: var(--color-primary);
 }
 
+.navbar-brand img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.navbar-brand h2 {
+    font-size: 1.2rem;
+}
+
+.navbar-brand small {
+    display: block;
+    color: var(--color-grey);
+    font-size: 0.7rem;
+}
+
+.navbar-menu a {
+    color: var(--color-primary);
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 0.7rem;
+}
+
+.navbar-menu a:hover,
+.navbar-menu a.active {
+    background: var(--color-light);
+    color: var(--color-secondary);
+}
 /* =============== Main ============== */
+
 main {
     position: relative;
     top: 5.4rem;
@@ -145,13 +171,15 @@ main .container {
     grid-template-columns: 18vw auto 20vw;
     column-gap: 2rem;
     position: relative;
+    height: 100%;
+    align-items: start;
 }
 
 /* =============== Left ============== */
 main .container .left {
     height: max-content;
     position: sticky;
-    top: var(--sticky-top-left);
+    top: 5.4rem;
 }
 
 main .container .left .profile {
@@ -281,6 +309,7 @@ main .container .left .profile {
 }
 
 /* =============== Middle ============== */
+
 /* =============== Stories ============== */
 .middle .stories {
     display: flex;
@@ -429,8 +458,7 @@ main .container .left .profile {
 main .container .right {
     height: max-content;
     position: sticky;
-    top: var(--sticky-top-right);
-    bottom: 0;
+    top: 5.4rem;
 }
 
 /* =============== Messages ============== */
@@ -785,6 +813,64 @@ main .container .right {
     padding: 5px 10px;
 }
 
+
+
+/* PROFILE DROPDOWN */
+
+.profile-menu {
+    width: 100%;
+}
+
+.profile-menu>.menu-item {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.profile-menu .profile-arrow {
+    margin-left: auto;
+    transition: transform 0.3s ease;
+}
+
+.profile-submenu {
+    display: none;
+    flex-direction: column;
+    gap: 0.3rem;
+    margin: 0.3rem 0 0.8rem 3.5rem;
+}
+
+.profile-submenu.show {
+    display: flex;
+}
+
+.profile-submenu .submenu-item {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    width: 100%;
+    padding: 0.65rem 0.8rem;
+    border: none;
+    border-radius: 0.7rem;
+    background: transparent;
+    color: var(--color-dark);
+    font: inherit;
+    font-size: 0.85rem;
+    text-decoration: none;
+    text-align: left;
+    cursor: pointer;
+}
+
+.profile-submenu .submenu-item:hover {
+    background: var(--color-light);
+    color: var(--color-primary);
+}
+
+.profile-submenu .submenu-item i {
+    font-size: 1.1rem;
+}
+
+
+
 /* ================= 
 MEDIA QUERIES FOR SMALL LAPTOP AND BIG TABLETS 
 ==================== */
@@ -867,4 +953,477 @@ MEDIA QUERIES FOR SMALL TABLETS AND MOBILE PHONES
     .customize-theme .card {
         width: 80vw;
     }
+}
+    /* ==============================
+   DESKTOP LAYOUT
+================================ */
+
+@media screen and (min-width: 993px) {
+
+    html,
+    body {
+        height: 100%;
+        overflow: hidden;
+    }
+
+    main {
+        position: fixed;
+        top: 62px;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        overflow: hidden;
+    }
+
+    main .container {
+        height: 100%;
+        align-items: start;
+    }
+
+    .middle {
+        height: 100%;
+        min-height: 0;
+        overflow-y: auto;
+        padding-bottom: 2rem;
+    }
+}
+
+
+/* =================================
+   SISTEM SCROLL PSTI.LOG
+================================= */
+
+@media screen and (min-width: 993px) {
+
+    html,
+    body {
+        height: 100%;
+        overflow: hidden;
+    }
+
+    main {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        overflow: hidden;
+    }
+
+    main .container {
+        height: 100%;
+        align-items: start;
+    }
+
+    .left,
+    .right {
+        position: sticky;
+        top: 1rem;
+        height: max-content;
+    }
+
+    .middle {
+        height: 100%;
+        min-height: 0;
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding-bottom: 2rem;
+    }
+}
+
+/* =========================
+   PENGATURAN PROFIL
+========================= */
+
+.profile-header {
+    margin-bottom: 1.5rem;
+}
+
+.profile-header h2 {
+    color: var(--color-primary);
+    font-size: 1.6rem;
+    margin-bottom: 0.4rem;
+}
+
+.profile-header p {
+    color: var(--color-grey);
+}
+
+.profile-card {
+    background: var(--color-primary);
+    color: var(--color-white);
+    padding: 2rem;
+    border-radius: var(--card-border-radius);
+    max-width: 700px;
+    box-shadow: 0 2rem 3rem rgba(10, 30, 60, 0.12);
+}
+
+.profile-card h3 {
+    color: var(--color-white);
+    margin-bottom: 0.5rem;
+}
+
+.profile-card > p {
+    color: #CBD5E1;
+    margin-bottom: 1.5rem;
+}
+
+.profile-info-card .profile-photo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.profile-info-card .profile-photo img {
+    width: 110px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid var(--color-accent);
+}
+
+.profile-card .mb-3 {
+    margin-bottom: 1.3rem;
+}
+
+.profile-card label {
+    display: block;
+    color: var(--color-white);
+    margin-bottom: 0.5rem;
+}
+
+.profile-card input {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid #CBD5E1;
+    border-radius: 0.6rem;
+    outline: none;
+    background: #FFFFFF;
+    color: #0F172A;
+}
+
+.profile-card input:focus {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.15);
+}
+
+.profile-card button {
+    background: var(--color-accent);
+    color: var(--color-primary);
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 0.6rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.profile-card button:hover {
+    background: #FFFFFF;
+}
+
+/* LAYOUT PENGATURAN PROFIL */
+.profile-layout {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 700px);
+    gap: 1.5rem;
+    justify-content: center;
+    align-items: start;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* KARTU IDENTITAS */
+.profile-info-card {
+    background: var(--color-white);
+    padding: 1.5rem;
+    border-radius: var(--card-border-radius);
+    text-align: center;
+    box-shadow: 0 1rem 2rem rgba(10, 30, 60, 0.08);
+}
+
+.profile-info-card h3 {
+    color: var(--color-primary);
+    margin: 1rem 0 0.4rem;
+}
+
+.profile-info-card p {
+    color: var(--color-grey);
+    margin-bottom: 1rem;
+}
+
+.profile-info-card span {
+    display: inline-block;
+    background: #E0F7FC;
+    color: var(--color-primary);
+    padding: 0.4rem 0.8rem;
+    border-radius: 2rem;
+    font-size: 0.8rem;
+}
+
+/* FOTO PROFIL */
+.profile-info-card .profile-photo img {
+    width: 110px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid var(--color-accent);
+}
+
+.profile-info-card .profile-photo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+/* FOTO PROFIL PADA FEED */
+.middle .feed .user .profile-photo {
+    width: 2.7rem;
+    height: 2.7rem;
+    flex-shrink: 0;
+}
+
+.middle .feed .user .profile-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* TIPOGRAFI POSTINGAN */
+.middle .feed .info h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+.middle .feed .info small {
+    font-size: 0.75rem;
+    color: var(--color-grey);
+}
+
+.middle .feed .caption {
+    margin-top: 0.8rem;
+}
+
+.middle .feed .caption h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    margin-bottom: 0.5rem;
+}
+
+.middle .feed .caption p {
+    font-size: 0.95rem;
+    font-weight: 400;
+    line-height: 1.7;
+    color: var(--color-dark);
+}
+
+.middle .feed .caption b {
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+/* UKURAN GAMBAR POSTINGAN */
+.middle .feed .photo {
+    width: 100%;
+    max-height: 400px;
+    margin: 0.8rem 0;
+    border-radius: var(--card-border-radius);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    background: var(--color-surface);
+}
+
+.middle .feed .photo img {
+    width: 100%;
+    max-height: 400px;
+    object-fit: contain;
+    border-radius: var(--card-border-radius);
+}
+
+/* =========================
+   KOMENTAR POSTINGAN
+========================= */
+
+.middle .feed .comment-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    margin-top: 1rem;
+}
+
+.middle .feed .comment-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 0.8rem 1rem;
+    background: var(--color-surface);
+    border-radius: 0.8rem;
+}
+
+.middle .feed .comment-item p {
+    flex: 1;
+    min-width: 0;
+    color: var(--color-dark);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.middle .feed .comment-item b {
+    color: var(--color-primary);
+    font-weight: 600;
+    margin-right: 0.3rem;
+}
+
+.middle .feed .comment-item form {
+    flex-shrink: 0;
+}
+
+.middle .feed .comment-item button {
+    background: transparent;
+    color: var(--color-danger);
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.middle .feed .comment-item button:hover {
+    text-decoration: underline;
+}
+
+/* FORM KIRIM KOMENTAR */
+.middle .feed > form {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-top: 1rem;
+}
+
+.middle .feed > form input[type="text"] {
+    flex: 1;
+    min-width: 0;
+    padding: 0.75rem 1rem;
+    border: 1px solid #E2E8F0;
+    border-radius: 2rem;
+    background: var(--color-light);
+    color: var(--color-dark);
+    font-family: inherit;
+    font-size: 0.85rem;
+}
+
+.middle .feed > form input[type="text"]:focus {
+    border-color: var(--color-accent);
+}
+
+.middle .feed > form button {
+    padding: 0.7rem 1.2rem;
+    border-radius: 2rem;
+    background: var(--color-primary);
+    color: var(--color-white);
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.middle .feed > form button:hover {
+    background: var(--color-secondary);
+}
+
+/* WAKTU PUBLIKASI */
+.middle .feed .comments {
+    margin-top: 0.8rem;
+    font-size: 0.75rem;
+}
+
+/* =========================
+   FORM BUAT POSTINGAN
+========================= */
+
+.middle .create-post {
+    display: grid;
+    grid-template-columns: 45px minmax(0, 1fr) 160px;
+    gap: 0.8rem;
+    align-items: center;
+    width: 100%;
+    padding: 1.2rem;
+    margin-top: 1rem;
+    background: var(--color-white);
+    border: 1px solid #E2E8F0;
+    border-radius: var(--card-border-radius);
+    box-shadow: 0 0.5rem 1.5rem rgba(10, 30, 60, 0.04);
+}
+
+/* Foto pengguna */
+.middle .create-post .profile-photo {
+    width: 45px;
+    height: 45px;
+    margin: 0;
+}
+
+.middle .create-post .profile-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* Kolom tulisan */
+.middle .create-post input[type="text"] {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0.8rem 1rem;
+    border: 1px solid #E2E8F0;
+    border-radius: 0.7rem;
+    background: var(--color-light);
+    font-family: inherit;
+    font-size: 0.85rem;
+}
+
+/* Pilihan kategori */
+.middle .create-post .kategori-select {
+    width: 100%;
+    margin: 0;
+    padding: 0.8rem;
+    border: 1px solid #E2E8F0;
+    border-radius: 0.7rem;
+    font-family: inherit;
+    font-size: 0.8rem;
+}
+
+/* Unggah gambar */
+.middle .create-post input[type="file"] {
+    grid-column: 2 / 3;
+    width: 100%;
+    min-width: 0;
+    font-family: inherit;
+    font-size: 0.75rem;
+}
+
+/* Tombol posting */
+.middle .create-post input[type="submit"] {
+    grid-column: 3 / 4;
+    width: 100%;
+    padding: 0.8rem;
+    border: none;
+    border-radius: 0.7rem;
+    background: var(--color-primary);
+    color: var(--color-white);
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.middle .create-post input[type="submit"]:hover {
+    background: var(--color-secondary);
 }

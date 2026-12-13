@@ -7,6 +7,7 @@ use App\Http\Controllers\PostController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\UserController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
@@ -20,6 +21,8 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 
     Route::post('/berita', [AdminController::class, 'store'])
         ->name('berita.store');
+
+    Route::patch('/berita/{id}/terbitkan', [AdminController::class, 'publish'])->name('berita.publish');
 
     Route::get('/berita/{id}/edit', [AdminController::class, 'edit'])
         ->name('berita.edit');
@@ -50,6 +53,15 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 
     Route::delete('/kategori/{id}', [CategoryController::class, 'destroy'])
         ->name('kategori.destroy');
+
+    Route::get('/pengguna', [UserController::class, 'index'])
+        ->name('pengguna.index');
+
+    Route::patch('/pengguna/{id}/role', [UserController::class, 'updateRole'])
+        ->name('pengguna.updateRole');
+
+    Route::delete('/pengguna/{id}', [UserController::class, 'destroy'])
+        ->name('pengguna.destroy');
 });
 
 Route::get('/dashboard', [HomeController::class, 'index'])

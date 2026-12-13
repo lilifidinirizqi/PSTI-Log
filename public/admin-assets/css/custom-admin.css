@@ -1,0 +1,160 @@
+/* Latar utama dashboard */
+.app-main {
+    background-color: #a0c4fa !important;
+    color: #FFFFFF;
+}
+
+/* Area konten */
+.app-content {
+    background-color: transparent !important;
+}
+
+/* Judul halaman */
+.app-content-header h1 {
+    color: #0c0533;
+}
+
+/* Warna teks dan ikon menu */
+.app-sidebar .nav-link {
+    color: #0A1E3C !important;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+/* Garis pemisah antar menu */
+.app-sidebar .nav-item {
+    border-bottom: 1px solid #E2E8F0;
+}
+
+/* Efek hover */
+.app-sidebar .nav-link:hover {
+    background-color: #E0F7FC !important;
+    color: #0A1E3C !important;
+}
+
+/* Menu yang sedang aktif */
+.app-sidebar .nav-link.active {
+    background-color: #0A1E3C !important;
+    color: #FFFFFF !important;
+}
+
+/* Judul kelompok menu */
+.app-sidebar .nav-header {
+    color: #01050a !important;
+}
+
+/* CARD STATISTIK */
+/* Tampilan utama card */
+.small-box {
+    background-color: #FFFFFF !important;
+    color: #0A1E3C !important;
+    border-radius: 12px;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+    transition: all 0.25s ease;
+}
+
+/* Garis aksen bagian atas */
+.small-box::before {
+    content: "";
+    display: block;
+    height: 4px;
+    background-color: #7A1C2C;
+}
+
+/* Angka statistik */
+.small-box .inner h3 {
+    color: #0A1E3C !important;
+    font-weight: 700;
+}
+
+/* Label statistik */
+.small-box .inner p {
+    color: #64748B !important;
+    font-weight: 500;
+}
+
+/* Ikon statistik */
+.small-box .small-box-icon {
+    color: #7A1C2C !important;
+    opacity: 0.25;
+}
+
+/* Efek hover */
+.small-box:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+/* TOMBOL UTAMA */
+.btn-primary {
+    background-color: #0A1E3C !important;
+    border-color: #0A1E3C !important;
+    color: #FFFFFF !important;
+}
+
+.btn-primary:hover {
+    background-color: #7A1C2C !important;
+    border-color: #7A1C2C !important;
+}
+
+/* TOMBOL HAPUS */
+.btn-danger {
+    background-color: #7A1C2C !important;
+    border-color: #7A1C2C !important;
+    color: #FFFFFF !important;
+}
+
+/* TOMBOL TERBITKAN */
+.btn-info {
+    background-color: #00E5FF !important;
+    border-color: #00E5FF !important;
+    color: #0A1E3C !important;
+}
+
+
+/* =================================
+   CARD GLOBAL PSTI.LOG
+================================= */
+
+/* Tampilan dasar seluruh card */
+.card {
+    background-color: #FFFFFF !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+/* Bagian judul card */
+.card-header {
+    background-color: #FFFFFF !important;
+    border-bottom: 1px solid #E2E8F0 !important;
+    color: #0A1E3C !important;
+    padding: 16px 20px;
+}
+
+/* Judul di dalam card */
+.card-title {
+    color: #0A1E3C !important;
+    font-weight: 600;
+}
+
+/* Isi card */
+.card-body {
+    background-color: #FFFFFF !important;
+    color: #0A1E3C;
+    padding: 20px;
+}
+
+/* Bagian bawah card */
+.card-footer {
+    background-color: #F8FAFC !important;
+    border-top: 1px solid #E2E8F0 !important;
+}
+
+/* Efek ketika card diarahkan kursor */
+.card:hover {
+    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.12);
+}

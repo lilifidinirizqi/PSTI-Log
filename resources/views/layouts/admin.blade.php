@@ -18,6 +18,8 @@
 
     <!-- AdminLTE -->
     <link rel="stylesheet" href="{{ asset('admin-assets/css/adminlte.css') }}">
+
+    <link rel="stylesheet" href="{{ asset('admin-assets/css/custom-admin.css') }}">
 </head>
 
 <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
@@ -35,7 +37,9 @@
                         </a>
                     </li>
                     <li class="nav-item">
-                        <span class="nav-link fw-semibold">PSTI.Log</span>
+                        <span class="nav-link fw-semibold">
+                            Portal Media Digital Kampus
+                        </span>
                     </li>
                 </ul>
 
@@ -62,11 +66,14 @@
 
 
         <!-- Sidebar -->
-        <aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
+        <aside class="app-sidebar shadow bg-white" data-bs-theme="light">
 
             <div class="sidebar-brand">
                 <a href="{{ route('admin.dashboard') }}" class="brand-link">
-                    <span class="brand-text fw-light">PSTI.Log</span>
+                    <img src="{{ asset('images/logo-pstilog.png') }}" alt="Logo PSTI.Log"
+                        class="brand-image opacity-100 shadow-none"
+                        style="width: 35px; height: 35px; object-fit: contain;">
+                    <span class="brand-text fw-semibold">PSTI.Log</span>
                 </a>
             </div>
 
@@ -102,7 +109,7 @@
                         <li class="nav-header">PENGELOLAAN AKUN</li>
 
                         <li class="nav-item">
-                            <a href="#" class="nav-link">
+                            <a href="{{ route('admin.pengguna.index') }}" class="nav-link">
                                 <i class="nav-icon bi bi-people"></i>
                                 <p>Pengguna</p>
                             </a>

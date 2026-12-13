@@ -63,9 +63,17 @@
                 </div>
 
                 <!-- Tombol -->
-                <button type="submit" class="btn btn-primary">
-                    <i class="bi bi-save"></i> Simpan Berita
+                <button type="submit" name="status" value="draft" class="btn btn-secondary">
+                    <i class="bi bi-file-earmark"></i> Simpan Draft
                 </button>
+
+                <button type="submit" name="status" value="published" class="btn btn-primary">
+                    <i class="bi bi-send"></i> Terbitkan
+                </button>
+
+                <a href="{{ route('admin.berita.index') }}" class="btn btn-light">
+                    Kembali
+                </a>
 
                 <a href="{{ route('admin.berita.index') }}" class="btn btn-secondary">
                     Kembali

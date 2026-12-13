@@ -15,9 +15,7 @@
 
     <form method="post" action="{{ route('profile.update') }}" enctype="multipart/form-data" class="mt-6 space-y-6">
         @csrf
-        @method('patch')
-        @csrf
-        @method('patch')
+        @method('PATCH')
 
         <div>
             <x-input-label for="foto" value="Foto Profil" />
