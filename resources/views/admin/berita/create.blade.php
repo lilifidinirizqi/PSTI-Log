@@ -71,10 +71,6 @@
                     <i class="bi bi-send"></i> Terbitkan
                 </button>
 
-                <a href="{{ route('admin.berita.index') }}" class="btn btn-light">
-                    Kembali
-                </a>
-
                 <a href="{{ route('admin.berita.index') }}" class="btn btn-secondary">
                     Kembali
                 </a>
